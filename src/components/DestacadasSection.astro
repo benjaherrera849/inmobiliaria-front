@@ -1,0 +1,41 @@
+---
+import PropertyCard from "./PropertyCard.astro";
+import type { Propiedad } from "../lib/api";
+
+interface Props {
+  propiedades: Propiedad[];
+  error?: boolean;
+}
+
+const { propiedades, error = false } = Astro.props;
+---
+
+<section id="propiedades" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div>
+      <h2 class="text-2xl font-semibold sm:text-3xl">Propiedades destacadas</h2>
+      <p class="mt-1 text-sm text-muted-foreground sm:text-base">
+        Una selección actualizada de oportunidades en Olavarría y alrededores.
+      </p>
+    </div>
+    <a href="/propiedades" class="text-sm font-semibold text-primary hover:underline">
+      Ver todas →
+    </a>
+  </div>
+
+  {error ? (
+    <p class="mt-8 rounded-2xl border border-border bg-surface p-6 text-center text-sm text-muted-foreground">
+      No pudimos cargar las propiedades en este momento. Intentá de nuevo en unos minutos.
+    </p>
+  ) : propiedades.length === 0 ? (
+    <p class="mt-8 rounded-2xl border border-border bg-surface p-6 text-center text-sm text-muted-foreground">
+      Todavía no hay propiedades publicadas.
+    </p>
+  ) : (
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {propiedades.map((p) => (
+        <PropertyCard propiedad={p} />
+      ))}
+    </div>
+  )}
+</section>

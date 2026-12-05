@@ -1,0 +1,51 @@
+---
+interface Props {
+  titulo: string;
+}
+
+const { titulo } = Astro.props;
+
+const whatsapp =
+  "https://wa.me/5492284528910?text=" +
+  encodeURIComponent(`Hola! Quiero consultar por la propiedad "${titulo}".`);
+---
+
+<!-- Contacto (desktop) -->
+<aside class="hidden h-fit rounded-2xl border border-border bg-card p-6 shadow-card lg:block">
+  <h2 class="text-base font-semibold text-foreground">Consultar por esta propiedad</h2>
+  <p class="mt-2 text-sm text-muted-foreground">
+    Te respondemos a la brevedad y coordinamos una visita.
+  </p>
+  <a
+    href={whatsapp}
+    target="_blank"
+    rel="noreferrer"
+    class="mt-4 flex w-full items-center justify-center rounded-full bg-[oklch(0.63_0.17_146)] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+  >
+    Consultar por WhatsApp
+  </a>
+  <a
+    href="tel:+5492284528910"
+    class="mt-3 flex w-full items-center justify-center rounded-full border border-border px-5 py-3 text-sm font-medium text-foreground hover:border-primary hover:text-primary"
+  >
+    +54 9 2284 52-8910
+  </a>
+  <a
+    href="mailto:lhnegociosinmobiliarios@gmail.com"
+    class="mt-3 flex w-full items-center justify-center rounded-full border border-border px-5 py-3 text-sm font-medium text-foreground hover:border-primary hover:text-primary"
+  >
+    Enviar email
+  </a>
+</aside>
+
+<!-- Botón flotante fijo (mobile) -->
+<div class="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 p-3 backdrop-blur lg:hidden">
+  <a
+    href={whatsapp}
+    target="_blank"
+    rel="noreferrer"
+    class="flex w-full items-center justify-center rounded-full bg-[oklch(0.63_0.17_146)] px-5 py-3.5 text-sm font-semibold text-white shadow-float"
+  >
+    Consultar por WhatsApp
+  </a>
+</div>

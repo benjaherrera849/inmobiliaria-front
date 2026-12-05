@@ -1,0 +1,98 @@
+---
+import type { TipoPropiedad } from "../lib/api";
+
+interface Props {
+  operacion?: "venta" | "alquiler";
+  tipo?: TipoPropiedad;
+}
+
+const { operacion, tipo } = Astro.props;
+
+function urlCon(patch: { operacion?: string; tipo?: string }) {
+  const params = new URLSearchParams();
+  const nextOp = patch.operacion !== undefined ? patch.operacion : operacion;
+  const nextTipo = patch.tipo !== undefined ? patch.tipo : tipo;
+  if (nextOp) params.set("operacion", nextOp);
+  if (nextTipo) params.set("tipo", nextTipo);
+  const q = params.toString();
+  return q ? `/propiedades?${q}` : "/propiedades";
+}
+
+const opcionesOp = [
+  { value: "", label: "Todas" },
+  { value: "venta", label: "Venta" },
+  { value: "alquiler", label: "Alquiler" },
+];
+
+const opcionesTipo = [
+  { value: "", label: "Todos" },
+  { value: "CASA", label: "Casa" },
+  { value: "DEPARTAMENTO", label: "Departamento" },
+  { value: "LOTE", label: "Lote" },
+  { value: "OTROS", label: "Otros" },
+];
+---
+
+<section class="mt-6 rounded-2xl border border-border bg-card p-4 shadow-card sm:p-5">
+  <button
+    id="filtros-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="filtros-panel"
+    class="flex w-full items-center justify-between text-sm font-medium text-foreground sm:hidden"
+  >
+    <span>Filtros</span>
+    <span id="filtros-toggle-label" class="text-xs text-muted-foreground">Mostrar</span>
+  </button>
+
+  <div id="filtros-panel" class="mt-4 hidden sm:mt-0 sm:block">
+    <div class="grid grid-cols-3 gap-2 rounded-full bg-secondary p-1">
+      {opcionesOp.map((op) => {
+        const activo = (operacion ?? "") === op.value;
+        return (
+          <a
+            href={urlCon({ operacion: op.value })}
+            class={`rounded-full py-2 text-center text-sm font-medium transition-colors ${
+              activo
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {op.label}
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
+      {opcionesTipo.map((t) => {
+        const activo = (tipo ?? "") === t.value;
+        return (
+          <a
+            href={urlCon({ tipo: t.value })}
+            class={`rounded-xl border px-2 py-2.5 text-center text-xs font-medium transition-colors sm:text-sm ${
+              activo
+                ? "border-primary bg-primary/10 text-primary"
+                : "border-border text-muted-foreground hover:border-primary/40"
+            }`}
+          >
+            {t.label}
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById("filtros-toggle");
+  const panel = document.getElementById("filtros-panel");
+  const label = document.getElementById("filtros-toggle-label");
+
+  btn?.addEventListener("click", () => {
+    const abierto = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!abierto));
+    panel?.classList.toggle("hidden", abierto);
+    if (label) label.textContent = abierto ? "Mostrar" : "Ocultar";
+  });
+</script>

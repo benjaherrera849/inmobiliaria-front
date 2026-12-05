@@ -1,0 +1,86 @@
+---
+import { Image } from "astro:assets";
+import hero from "../assets/hero-inmobiliaria.jpg";
+
+const operaciones = [
+  { value: "venta", label: "Venta" },
+  { value: "alquiler", label: "Alquiler" },
+] as const;
+
+const tipos = [
+  { value: "CASA", label: "Casa" },
+  { value: "DEPARTAMENTO", label: "Departamento" },
+  { value: "LOTE", label: "Lote" },
+  { value: "OTROS", label: "Otros" },
+] as const;
+---
+
+<section class="relative">
+  <Image
+    src={hero}
+    alt="Barrio residencial moderno al atardecer"
+    loading="eager"
+    class="absolute inset-0 size-full object-cover"
+  />
+  <div class="absolute inset-0 bg-foreground/60"></div>
+
+  <div class="relative mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-24">
+    <h1 class="text-3xl font-semibold leading-tight text-background sm:text-5xl">
+      Encontrá tu próximo hogar en Olavarría
+    </h1>
+    <p class="mx-auto mt-4 max-w-xl text-sm text-background/85 sm:text-base">
+      Casas, departamentos y terrenos seleccionados, con acompañamiento profesional en cada paso.
+    </p>
+
+    <form
+      method="GET"
+      action="/propiedades"
+      class="mx-auto mt-8 w-full rounded-2xl bg-background p-4 text-left shadow-float sm:p-5"
+    >
+      <div class="grid grid-cols-2 gap-2 rounded-full bg-secondary p-1">
+        {operaciones.map((op, i) => (
+          <label class="cursor-pointer">
+            <input
+              type="radio"
+              name="operacion"
+              value={op.value}
+              checked={i === 0}
+              class="peer sr-only"
+            />
+            <span class="block rounded-full py-2 text-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground peer-checked:bg-primary peer-checked:text-primary-foreground">
+              {op.label}
+            </span>
+          </label>
+        ))}
+      </div>
+
+      <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {tipos.map((t, i) => (
+          <label class="cursor-pointer">
+            <input
+              type="radio"
+              name="tipo"
+              value={t.value}
+              checked={i === 0}
+              class="peer sr-only"
+            />
+            <span class="block rounded-xl border border-border px-2 py-2.5 text-center text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-primary sm:text-sm">
+              {t.label}
+            </span>
+          </label>
+        ))}
+      </div>
+
+      <button
+        type="submit"
+        class="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-dark"
+      >
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        Buscar
+      </button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+---
+import { formatearPrecio, getPrecioPrincipal, type Propiedad } from "../lib/api";
+
+interface Props {
+  propiedad: Propiedad;
+}
+
+const { propiedad } = Astro.props;
+const precioPrincipal = getPrecioPrincipal(propiedad);
+const tieneAmbosPrecios =
+  propiedad.enVenta &&
+  propiedad.precioVenta != null &&
+  propiedad.enAlquiler &&
+  propiedad.precioAlquiler != null;
+
+const chips = [
+  `${propiedad.m2} m²`,
+  ...(propiedad.ambientes > 0 ? [`${propiedad.ambientes} ambientes`] : []),
+  ...(propiedad.habitaciones > 0 ? [`${propiedad.habitaciones} habitaciones`] : []),
+  ...(propiedad.banos > 0 ? [`${propiedad.banos} baños`] : []),
+  ...(propiedad.patio ? ["Patio"] : []),
+  ...(propiedad.cochera ? ["Cochera"] : []),
+];
+---
+
+<div>
+  <p class="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+    {precioPrincipal}
+  </p>
+
+  {tieneAmbosPrecios && (
+    <p class="mt-1 text-sm text-muted-foreground">
+      Alquiler: {formatearPrecio(propiedad.precioAlquiler, propiedad.monedaAlquiler)} / mes
+    </p>
+  )}
+
+  <h1 class="mt-2 text-xl font-semibold text-foreground sm:text-2xl">
+    {propiedad.titulo}
+  </h1>
+
+  <div class="mt-5 flex flex-wrap gap-2">
+    {chips.map((label) => (
+      <span class="rounded-full border border-border bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground">
+        {label}
+      </span>
+    ))}
+  </div>
+
+  <section class="mt-8">
+    <h2 class="text-lg font-semibold text-foreground">Descripción</h2>
+    <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
+      {propiedad.descripcion}
+    </p>
+  </section>
+</div>

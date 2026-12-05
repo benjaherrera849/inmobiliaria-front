@@ -1,0 +1,52 @@
+---
+import PropertyCard from "./PropertyCard.astro";
+import type { Propiedad } from "../lib/api";
+
+interface Props {
+  propiedades: Propiedad[];
+  hayFiltros?: boolean;
+  error?: boolean;
+}
+
+const { propiedades, hayFiltros = false, error = false } = Astro.props;
+---
+
+<p class="mt-6 text-sm text-muted-foreground">
+  {propiedades.length} {propiedades.length === 1 ? "propiedad" : "propiedades"} encontradas
+</p>
+
+{error ? (
+  <p class="mt-6 rounded-2xl border border-border bg-surface p-6 text-center text-sm text-muted-foreground">
+    No pudimos cargar el catálogo. Intentá de nuevo más tarde.
+  </p>
+) : propiedades.length > 0 ? (
+  <div class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {propiedades.map((p) => (
+      <PropertyCard propiedad={p} />
+    ))}
+  </div>
+) : (
+  <div class="mt-8 flex flex-col items-center rounded-2xl border border-dashed border-border px-6 py-16 text-center">
+    <p class="text-base font-medium text-foreground">
+      No se encontraron propiedades que coincidan con la búsqueda
+    </p>
+    <p class="mt-1 text-sm text-muted-foreground">
+      Probá ajustar los filtros para ver más opciones.
+    </p>
+    <a
+      href="/propiedades"
+      class="mt-5 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-dark"
+    >
+      Limpiar filtros
+    </a>
+  </div>
+)}
+
+{hayFiltros && propiedades.length > 0 && (
+  <a
+    href="/propiedades"
+    class="mt-8 inline-block rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:border-primary hover:text-primary"
+  >
+    Limpiar filtros
+  </a>
+)}
