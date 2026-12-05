@@ -1,0 +1,138 @@
+---
+import {
+    type Propiedad,
+    formatearPrecio,
+    getOperacionLabel,
+    getPortada,
+    getPrecioPrincipal,
+    getTipoLabel,
+} from "../lib/api";
+
+interface Props {
+    propiedad: Propiedad;
+}
+
+const { propiedad } = Astro.props;
+const portada = getPortada(propiedad);
+const precioPrincipal = getPrecioPrincipal(propiedad);
+const operacionLabel = getOperacionLabel(propiedad);
+const tipoLabel = getTipoLabel(propiedad.tipo);
+const tieneAmbosPrecios =
+    propiedad.enVenta &&
+    propiedad.precioVenta != null &&
+    propiedad.enAlquiler &&
+    propiedad.precioAlquiler != null;
+---
+
+<a
+    href={`/propiedad/${propiedad.id}`}
+    class="group block overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-shadow hover:shadow-float"
+>
+    <div class="relative aspect-4/3 overflow-hidden bg-muted">
+        {portada ? (
+            <img
+                src={portada}
+                alt={propiedad.titulo}
+                loading="lazy"
+                width="900"
+                height="700"
+                class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+        ) : (
+            <div class="flex size-full flex-col items-center justify-center gap-2 text-muted-foreground">
+                <svg
+                    class="size-8 opacity-60"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                    <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg>
+                <span class="text-xs">Sin imágenes</span>
+            </div>
+        )}
+
+        <span class="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+            {operacionLabel}
+        </span>
+        <span class="absolute right-3 top-3 rounded-full bg-background/90 px-3 py-1 text-xs font-medium text-foreground">
+            {tipoLabel}
+        </span>
+    </div>
+
+    <div class="p-5">
+        <p class="text-2xl font-semibold tracking-tight text-foreground">
+            {precioPrincipal}
+        </p>
+        {tieneAmbosPrecios && (
+            <p class="mt-0.5 text-xs text-muted-foreground">
+                Alquiler:{" "}
+                {formatearPrecio(
+                    propiedad.precioAlquiler,
+                    propiedad.monedaAlquiler,
+                )}{" "}
+                / mes
+            </p>
+        )}
+
+        <h3 class="mt-1 line-clamp-1 text-base font-medium text-foreground">
+            {propiedad.titulo}
+        </h3>
+
+        <p class="mt-1.5 line-clamp-2 text-sm text-muted-foreground">
+            {propiedad.descripcion}
+        </p>
+
+        <div class="mt-4 flex flex-wrap items-center gap-4 border-t border-border pt-4 text-sm text-muted-foreground">
+            <span class="flex items-center gap-1.5">
+                <svg
+                    class="size-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <polyline points="15 3 21 3 21 9" />
+                    <polyline points="9 21 3 21 3 15" />
+                    <line x1="21" x2="14" y1="3" y2="10" />
+                    <line x1="3" x2="10" y1="21" y2="14" />
+                </svg>
+                {propiedad.m2} m²
+            </span>
+
+            {propiedad.ambientes > 0 && (
+                <span class="flex items-center gap-1.5">
+                    <svg
+                        class="size-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M13 4h3a2 2 0 0 1 2 2v14" />
+                        <path d="M2 20h3" />
+                        <path d="M13 20h9" />
+                        <path d="M10 12v.01" />
+                        <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" />
+                    </svg>
+                    {propiedad.ambientes} amb.
+                </span>
+            )}
+
+            {propiedad.habitaciones > 0 && (
+                <span>{propiedad.habitaciones} hab.</span>
+            )}
+        </div>
+    </div>
+</a>
